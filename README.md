@@ -1,21 +1,28 @@
-# 🧪 AI-Driven A/B Testing Platform
+# Bayesian A/B Testing
 
-> 📚 **Study project · simulated data.** Built to explore the architecture and trade-offs; figures shown come from simulated scenarios, not from client results. Live demo: https://jhondados.github.io/portfolio/demos/ai-driven-ab-testing/
+A Bayesian comparison of two conversion rates. It estimates the probability that the variant beats the control and the expected loss of each choice.
 
-[![Tests](https://img.shields.io/badge/Tests%20Run-12K%2B-blue)](.) [![Speed](https://img.shields.io/badge/Decision%20Speed-3x%20Faster-green)](.) [![Accuracy](https://img.shields.io/badge/False%20Positive%20Rate-< 2%25-orange)](.)
+> **Status:** study project. It does not come from client work, and it has no production results.
 
-> **AI-powered experimentation platform** with Bayesian sequential testing, automated hypothesis generation and LLM-written result narratives. **3x faster decisions**, **< 2% false positive rate**.
+**[Bayesian A/B test](https://jhondados.github.io/portfolio/demos/ab-test-bayesiano/)**
 
-## 🏗️ Testing Methods
-| Method | When | Advantage |
-|--------|------|-----------|
-| **Bayesian** | Default | Continuous monitoring, no peeking problem |
-| **Sequential (SPRT)** | Need speed | 40% fewer samples needed |
-| **Multi-Armed Bandit** | Live traffic | Maximizes reward during test |
-| **Causal Inference** | Observational | Handles confounding variables |
+The demo runs in the browser. It is a separate implementation in the portfolio repository, with its own method and limits.
 
-## 🤖 AI Features
-- **Hypothesis generator**: suggests what to test based on data patterns
-- **Sample size calculator**: optimal power analysis per metric type
-- **Result narrator**: LLM explains results to non-technical stakeholders
-- **Interaction detector**: finds unexpected metric interactions
+## What is in the repository
+
+- `testing/bayesian_engine.py`: a Beta-Binomial model with random sampling and a decision threshold of 95%.
+
+## Known limits
+
+- It does not generate hypotheses, calculate sample size or write reports.
+- It has no stopping rule. Checking the result many times during a test can lead to wrong decisions.
+- No random seed is set, so results vary slightly between runs.
+- There are no automated tests.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+Jhon Martinez · [LinkedIn](https://www.linkedin.com/in/jhon-e-martinez/) · [Portfolio](https://jhondados.github.io/portfolio/)
